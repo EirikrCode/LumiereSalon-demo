@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière — Salón de Belleza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blush:      #F2D4D7;
+      --rose:       #C9848C;
+      --deep-rose:  #9B4F58;
+      --petal:      #FAF0F1;
+      --charcoal:   #1E1E1E;
+      --warm-gray:  #6B6B6B;
+      --gold:       #C9A96E;
+      --white:      #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--petal);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem 4rem;
+  transition: background 0.4s, padding 0.4s;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #E8D5B7;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-shadow: 
+    0 0 10px rgba(255,255,255,0.9),
+    0 0 25px rgba(255,255,255,0.6),
+    0 0 50px rgba(255,240,210,0.4);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+    .nav-logo span { color: var(--rose); font-style: italic; }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      text-decoration: none;
+      opacity: 0.6;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--rose); }
+
+    /* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: var(--petal);
+}
+
+.hero-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+}
+.hero-img.active { opacity: 1; }
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 4rem 4rem 4rem;
+  position: relative;
+}
+
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.3s ease forwards;
+}
+.hero-tag::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--rose);
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--charcoal);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.5s ease forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--warm-gray);
+  max-width: 380px;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.7s ease forwards;
+}
+
+.hero-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--charcoal);
+  color: var(--white);
+  border: none;
+  padding: 1rem 2.4rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  align-self: flex-start;
+  transition: background 0.2s, transform 0.2s;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.9s ease forwards;
+}
+.hero-btn:hover { background: var(--rose); transform: translateY(-2px); }
+
+.hero-dots {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.7s 1.1s ease forwards;
+}
+.hero-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blush);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.hero-dot.active {
+  background: var(--rose);
+  transform: scale(1.4);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* SERVICIOS */
+.section-servicios {
+  position: relative;
+  z-index: 1;
+  background: var(--white);
+  padding: 8rem 4rem;
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.section-servicios.visible {
+  display: grid;
+}
+
+.servicios-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.servicios-label::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--rose);
+}
+
+.servicios-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--charcoal);
+  margin-bottom: 3rem;
+}
+.servicios-title em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.servicios-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.servicio-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(201,132,140,0.12);
+  transition: all 0.25s ease;
+  cursor: default;
+}
+.servicio-item:hover {
+  padding-left: 0.8rem;
+  border-bottom-color: var(--rose);
+}
+
+.servicio-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.servicio-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  transition: color 0.25s;
+}
+.servicio-item:hover .servicio-name { color: var(--rose); }
+
+.servicio-desc {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--warm-gray);
+  letter-spacing: 0.02em;
+}
+
+.servicio-price {
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--rose);
+  white-space: nowrap;
+}
+
+.servicios-img-wrap {
+  position: relative;
+  height: 580px;
+}
+
+.servicios-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+}
+.servicios-img.active { opacity: 1; }
+
+.servicios-img-tag {
+  position: absolute;
+  bottom: 2rem;
+  left: -2rem;
+  background: var(--rose);
+  color: var(--white);
+  padding: 1.2rem 2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  max-width: 220px;
+  line-height: 1.5;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-servicios.visible .servicios-label {
+  animation: fadeInUp 0.6s 0.1s ease forwards;
+  opacity: 0;
+}
+.section-servicios.visible .servicios-title {
+  animation: fadeInUp 0.6s 0.3s ease forwards;
+  opacity: 0;
+}
+.section-servicios.visible .servicio-item {
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+.section-servicios.visible .servicio-item:nth-child(1) { animation-delay: 0.4s; }
+.section-servicios.visible .servicio-item:nth-child(2) { animation-delay: 0.5s; }
+.section-servicios.visible .servicio-item:nth-child(3) { animation-delay: 0.6s; }
+.section-servicios.visible .servicio-item:nth-child(4) { animation-delay: 0.7s; }
+.section-servicios.visible .servicio-item:nth-child(5) { animation-delay: 0.8s; }
+.section-servicios.visible .servicio-item:nth-child(6) { animation-delay: 0.9s; }
+.section-servicios.visible .servicio-item:nth-child(7) { animation-delay: 1.0s; }
+.section-servicios.visible .servicios-img-wrap {
+  animation: fadeInUp 0.8s 0.3s ease forwards;
+  opacity: 0;
+}
+/* RESERVAR */
+.section-reservar {
+  display: none;
+  min-height: 100vh;
+  background: var(--blush);
+  padding: 8rem 4rem;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.section-reservar.visible {
+  display: flex;
+}
+
+.reservar-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.reservar-label {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--deep-rose);
+  margin-bottom: 1rem;
+  display: block;
+}
+.reservar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 0.5rem;
+}
+.reservar-title em {
+  font-style: italic;
+  color: var(--deep-rose);
+}
+.reservar-sub {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--warm-gray);
+}
+
+.reservar-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  width: 100%;
+  max-width: 1000px;
+  align-items: start;
+}
+
+.reservar-form {
+  background: var(--white);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+
+.form-group input,
+.form-group select {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  background: var(--petal);
+  border: 1px solid rgba(201,132,140,0.2);
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--rose);
+}
+
+.form-btn {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--charcoal);
+  color: var(--white);
+  border: none;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+.form-btn:hover { background: var(--rose); }
+
+.reservar-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.divider-line {
+  width: 1px;
+  height: 80px;
+  background: rgba(201,132,140,0.3);
+}
+.divider-text {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+
+.reservar-whatsapp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: center;
+  background: var(--white);
+  padding: 3rem;
+}
+.whatsapp-icon { font-size: 3rem; }
+.whatsapp-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--charcoal);
+  line-height: 1.5;
+}
+.whatsapp-sub {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--warm-gray);
+}
+.whatsapp-btn {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: #25D366;
+  color: var(--white);
+  border: none;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity 0.2s;
+}
+.whatsapp-btn:hover { opacity: 0.85; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.section-reservar.visible .reservar-header {
+  animation: fadeInUp 0.6s 0.1s ease forwards;
+  opacity: 0;
+}
+.section-reservar.visible .reservar-form {
+  animation: fadeInUp 0.6s 0.3s ease forwards;
+  opacity: 0;
+}
+.section-reservar.visible .reservar-whatsapp {
+  animation: fadeInUp 0.6s 0.5s ease forwards;
+  opacity: 0;
+}
+.whatsapp-icon img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+/* CONTACTO */
+.section-contacto {
+  display: none;
+  min-height: 100vh;
+  background: var(--white);
+  padding: 7rem 4rem 5rem;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.section-contacto::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(to right, var(--blush), var(--rose), var(--blush));
+}
+.section-contacto.visible { display: flex; }
+
+.contacto-frase {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+.contacto-frase-label {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 1.2rem;
+  display: block;
+}
+.contacto-frase-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  color: var(--charcoal);
+  line-height: 1.1;
+}
+.contacto-frase-title em {
+  font-style: italic;
+  color: var(--rose);
+}
+.contacto-frase-sub {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--warm-gray);
+  margin-top: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.contacto-redes {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 5rem;
+  justify-content: center;
+}
+.contacto-red {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+.contacto-red:hover { transform: translateY(-6px); }
+.contacto-red-icon {
+  width: 64px; height: 64px;
+  background: var(--blush);
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+.contacto-red:hover .contacto-red-icon { background: var(--rose); }
+.contacto-red-icon img {
+  width: 28px; height: 28px;
+  object-fit: contain;
+}
+.contacto-red-label {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+}
+
+.contacto-horarios {
+  display: flex;
+  gap: 0;
+  margin-bottom: 4rem;
+  border: 1px solid rgba(201,132,140,0.15);
+  width: 100%;
+  max-width: 800px;
+}
+.horario-bloque {
+  flex: 1;
+  padding: 2rem;
+  text-align: center;
+  border-right: 1px solid rgba(201,132,140,0.15);
+}
+.horario-bloque:last-child { border-right: none; }
+.horario-bloque-dia {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 0.5rem;
+}
+.horario-bloque-hora {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+.contacto-mapa {
+  width: 100%;
+  max-width: 1000px;
+  height: 380px;
+  border: none;
+  filter: grayscale(20%);
+  display: block;
+  outline: 1px solid rgba(201,132,140,0.15);
+}
+
+.section-contacto.visible .contacto-frase {
+  animation: fadeInUp 0.6s 0.1s ease forwards;
+  opacity: 0;
+}
+.section-contacto.visible .contacto-redes {
+  animation: fadeInUp 0.6s 0.3s ease forwards;
+  opacity: 0;
+}
+.section-contacto.visible .contacto-horarios {
+  animation: fadeInUp 0.6s 0.5s ease forwards;
+  opacity: 0;
+}
+.section-contacto.visible .contacto-mapa {
+  animation: fadeInUp 0.6s 0.7s ease forwards;
+  opacity: 0;
+}
+.section-reservar.visible ~ * #navbar .nav-logo,
+body.reservar-active .nav-logo {
+  color: #F5F0E8;
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.6),
+    0 0 20px rgba(255,255,255,0.3);
+}
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  position: relative;
+  z-index: 200;
+}
+.hamburger span {
+  width: 24px; height: 1.5px;
+  background: var(--rose);
+  transition: all 0.3s ease;
+  display: block;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* DRAWER */
+.nav-drawer {
+  position: fixed;
+  top: 0; right: -100%;
+  width: 75%;
+  max-width: 320px;
+  height: 100vh;
+  background: var(--white);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 3rem;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 1px solid rgba(201,132,140,0.15);
+}
+.nav-drawer.active { right: 0; }
+
+.drawer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  letter-spacing: 0.08em;
+  margin-bottom: 3rem;
+}
+.drawer-logo span { color: var(--rose); font-style: italic; }
+
+.drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.drawer-link {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--charcoal);
+  text-decoration: none;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(201,132,140,0.1);
+  transition: color 0.2s, padding-left 0.2s;
+  display: block;
+}
+.drawer-link:hover { color: var(--rose); padding-left: 0.5rem; }
+
+.drawer-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 140;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  backdrop-filter: blur(2px);
+}
+.drawer-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.drawer-bottom {
+  margin-top: 3rem;
+  display: flex;
+  gap: 1rem;
+}
+.drawer-social {
+  width: 36px; height: 36px;
+  background: var(--blush);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.drawer-social:hover { background: var(--rose); }
+.drawer-social img { width: 16px; height: 16px; object-fit: contain; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-links { display: none; }
+
+  nav {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1.2rem 1.8rem;
+  }
+  nav.scrolled { padding: 0.8rem 1.8rem; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vh auto;
+  }
+  .hero-content {
+    padding: 2rem 1.8rem 3rem;
+  }
+  .hero-title { font-size: 2.5rem; }
+  .hero-sub { font-size: 0.95rem; }
+
+  .section-servicios {
+    grid-template-columns: 1fr;
+    padding: 5rem 1.8rem;
+    gap: 3rem;
+  }
+  .servicios-img-wrap { height: 300px; }
+  .servicios-img-tag { left: 0; }
+
+  .section-reservar { padding: 5rem 1.8rem; }
+  .reservar-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .reservar-form { padding: 2rem 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .section-contacto { padding: 5rem 1.8rem; }
+  .contacto-horarios { flex-direction: column; }
+  .horario-bloque { border-right: none; border-bottom: 1px solid rgba(201,132,140,0.15); }
+  .horario-bloque:last-child { border-bottom: none; }
+  .contacto-mapa { height: 280px; }
+  .contacto-redes { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+}
+  </style>
+</head>
+<body>
+
+    <!-- OVERLAY -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- DRAWER -->
+<div class="nav-drawer" id="navDrawer">
+  <div class="drawer-logo">Lumi<span>ère</span></div>
+  <div class="drawer-links">
+    <a href="#" class="drawer-link" onclick="showSection('servicios'); closeDrawer(); return false;">Servicios</a>
+    <a href="#" class="drawer-link" onclick="showSection('reservar'); closeDrawer(); return false;">Reservar</a>
+    <a href="#" class="drawer-link" onclick="showSection('contacto'); closeDrawer(); return false;">Contacto</a>
+  </div>
+  <div class="drawer-bottom">
+    <a href="https://instagram.com" target="_blank" class="drawer-social">
+      <img src="icons/instagram.png" alt="ig">
+    </a>
+    <a href="https://facebook.com" target="_blank" class="drawer-social">
+      <img src="icons/facebook.png" alt="fb">
+    </a>
+    <a href="https://wa.me/523311234567" target="_blank" class="drawer-social">
+      <img src="icons/whatsapp.png" alt="wa">
+    </a>
+  </div>
+</div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo" onclick="showHero(); return false;">Lumi<span>ère</span></a>
+    <ul class="nav-links">
+        <li><a href="#" onclick="showSection('servicios'); return false;">Servicios</a></li>
+        <li><a href="#" onclick="showSection('reservar'); return false;">Reservar</a></li>
+        <li><a href="#" onclick="showSection('contacto'); return false;">Contacto</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+  </nav>
+
+  <!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="hero-img-wrap">
+      <img class="hero-img active" src="imgs/pink-nails.png" alt="pink">
+      <img class="hero-img" src="imgs/blue-nails.png" alt="blue">
+      <img class="hero-img" src="imgs/purple-nails.png" alt="purple">
+      <img class="hero-img" src="imgs/green-nails.png" alt="green">
+    </div>
+  
+    <div class="hero-content">
+      <p class="hero-tag">Salón de belleza</p>
+      <h1 class="hero-title">Tu belleza,<br>nuestra <em>pasión</em></h1>
+      <p class="hero-sub">Servicios de belleza de alta calidad en un ambiente diseñado para que te sientas especial desde el primer momento.</p>
+      <a href="#" onclick="showSection('reservar'); return false;" class="hero-btn">Reservar cita</a>
+      <div class="hero-dots">
+        <div class="hero-dot active" data-index="0"></div>
+        <div class="hero-dot" data-index="1"></div>
+        <div class="hero-dot" data-index="2"></div>
+        <div class="hero-dot" data-index="3"></div>
+      </div>
+    </div>
+
+  </section>
+
+    <!-- SERVICIOS -->
+    <section class="section-servicios section" id="servicios">
+
+    <div class="servicios-content">
+      <p class="servicios-label">Lo que hacemos</p>
+      <h2 class="servicios-title">Servicios diseñados<br>para <em>realzar tu belleza</em></h2>
+  
+      <div class="servicios-list">
+        <div class="servicio-item">
+          <div class="servicio-left">
+            <span class="servicio-name">Manicure</span>
+            <span class="servicio-desc">Clásico, semipermanente o gel</span>
+          </div>
+          <span class="servicio-price">desde $250</span>
+        </div>
+        <div class="servicio-item">
+          <div class="servicio-left">
+            <span class="servicio-name">Pedicure</span>
+            <span class="servicio-desc">Spa completo con tratamiento</span>
+          </div>
+          <span class="servicio-price">desde $300</span>
+        </div>
+        <div class="servicio-item">
+          <div class="servicio-left">
+            <span class="servicio-name">Corte y Peinado</span>
+            <span class="servicio-desc">Corte, brushing y styling</span>
+          </div>
+          <span class="servicio-price">desde $350</span>
+        </div>
+        <div class="servicio-item">
+          <div class="servicio-left">
+            <span class="servicio-name">Tinte y Coloración</span>
+            <span class="servicio-desc">Raíz, mechas y balayage</span>
+          </div>
+          <span class="servicio-price">desde $600</span>
+        </div>
+        <div class="servicio-item">
+          <div class="servicio-left">
+            <span class="servicio-name">Maquillaje</span>
+            <span class="servicio-desc">Social, novia y editorial</span>
+          </div>
+          <span class="servicio-price">desde $450</span>
+        </div>
+        <div class="servicio-item">
+          <div class="servicio-left">
+            <span class="servicio-name">Tratamiento Facial</span>
+            <span class="servicio-desc">Limpieza, hidratación y más</span>
+          </div>
+          <span class="servicio-price">desde $500</span>
+        </div>
+        <div class="servicio-item">
+          <div class="servicio-left">
+            <span class="servicio-name">Extensiones</span>
+            <span class="servicio-desc">Naturales y sintéticas</span>
+          </div>
+          <span class="servicio-price">desde $800</span>
+        </div>
+      </div>
+    </div>
+  
+    <div class="servicios-img-wrap">
+        <img class="servicios-img active" src="imgs/Lumiere.jfif" alt="Salón">
+        <img class="servicios-img" src="imgs/manicure.jfif" alt="Manicure">
+        <img class="servicios-img" src="imgs/corte-peinado.jfif" alt="Corte">
+        <img class="servicios-img" src="imgs/maquillaje.jfif" alt="Maquillaje">
+        <div class="servicios-img-tag">
+          "Donde cada detalle<br>hace la diferencia"
+        </div>
+      </div>
+  
+  </section>
+
+  <!-- RESERVAR -->
+<section class="section-reservar section" id="reservar">
+
+    <div class="reservar-header">
+      <span class="reservar-label">Agenda tu visita</span>
+      <h2 class="reservar-title">Reserva tu <em>cita</em></h2>
+      <p class="reservar-sub">Elige la forma que más te convenga</p>
+    </div>
+  
+    <div class="reservar-grid">
+  
+      <div class="reservar-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="+52 000 000 0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Servicio</label>
+          <select>
+            <option value="">Selecciona un servicio</option>
+            <option>Manicure</option>
+            <option>Pedicure</option>
+            <option>Corte y Peinado</option>
+            <option>Tinte y Coloración</option>
+            <option>Maquillaje</option>
+            <option>Tratamiento Facial</option>
+            <option>Extensiones</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Hora</label>
+            <input type="time">
+          </div>
+        </div>
+        <button class="form-btn">Solicitar cita</button>
+      </div>
+  
+      <div class="reservar-whatsapp">
+        <div class="whatsapp-icon"><img src="icons/whatsapp.png" alt="whatsapp"></div>
+        <p class="whatsapp-text">¿Prefieres hablar<br>con nosotros?</p>
+        <p class="whatsapp-sub">Escríbenos directo por WhatsApp y te atendemos al momento</p>
+        <a href="https://wa.me/521234567890" target="_blank" class="whatsapp-btn">Reservar por WhatsApp</a>
+      </div>
+  
+    </div>
+  
+  </section>
+
+  <!-- CONTACTO -->
+<section class="section-contacto section" id="contacto">
+
+    <div class="contacto-frase">
+      <span class="contacto-frase-label">Estamos para ti</span>
+      <h2 class="contacto-frase-title">Ven a vivir la<br><em>experiencia Lumière</em></h2>
+      <p class="contacto-frase-sub">Guadalajara, Jalisco — Cita previa recomendada</p>
+    </div>
+  
+    <div class="contacto-redes">
+      <a href="tel:+523311234567" class="contacto-red">
+        <div class="contacto-red-icon"><img src="icons/telefono.png" alt="tel"></div>
+        <span class="contacto-red-label">Teléfono</span>
+      </a>
+      <a href="https://wa.me/523311234567" target="_blank" class="contacto-red">
+        <div class="contacto-red-icon"><img src="icons/Whatsapp-contact.png" alt="wa"></div>
+        <span class="contacto-red-label">WhatsApp</span>
+      </a>
+      <a href="https://instagram.com" target="_blank" class="contacto-red">
+        <div class="contacto-red-icon"><img src="icons/instagram.png" alt="ig"></div>
+        <span class="contacto-red-label">Instagram</span>
+      </a>
+      <a href="https://facebook.com" target="_blank" class="contacto-red">
+        <div class="contacto-red-icon"><img src="icons/facebook.png" alt="fb"></div>
+        <span class="contacto-red-label">Facebook</span>
+      </a>
+    </div>
+  
+    <div class="contacto-horarios">
+      <div class="horario-bloque">
+        <p class="horario-bloque-dia">Lunes — Viernes</p>
+        <p class="horario-bloque-hora">9:00 — 20:00</p>
+      </div>
+      <div class="horario-bloque">
+        <p class="horario-bloque-dia">Sábado</p>
+        <p class="horario-bloque-hora">9:00 — 19:00</p>
+      </div>
+      <div class="horario-bloque">
+        <p class="horario-bloque-dia">Domingo</p>
+        <p class="horario-bloque-hora">10:00 — 16:00</p>
+      </div>
+    </div>
+  
+    <iframe
+      class="contacto-mapa"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.0!2d-103.3496!3d20.6597!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDM5JzM1LjAiTiAxMDPCsDIwJzU4LjciVw!5e0!3m2!1ses!2smx!4v1"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  
+  </section>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    const nailImgs = document.querySelectorAll('.hero-img');
+const dots = document.querySelectorAll('.hero-dot');
+let nailCurrent = 0;
+
+function changeNail(index) {
+  nailImgs[nailCurrent].style.opacity = '0';
+  dots[nailCurrent].classList.remove('active');
+  nailCurrent = index;
+  nailImgs[nailCurrent].style.opacity = '1';
+  dots[nailCurrent].classList.add('active');
+}
+
+dots.forEach(dot => {
+  dot.addEventListener('click', () => changeNail(+dot.dataset.index));
+});
+
+setInterval(() => {
+  changeNail((nailCurrent + 1) % nailImgs.length);
+}, 4000);
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.getElementById('inicio').style.display = 'none';
+  document.getElementById(id).classList.add('visible');
+  document.body.className = id + '-active';
+}
+
+function showHero() {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.getElementById('inicio').style.display = 'grid';
+  document.body.className = '';
+}
+
+const servicioImgs = document.querySelectorAll('.servicios-img');
+let servicioCurrent = 0;
+
+setInterval(() => {
+  servicioImgs[servicioCurrent].style.opacity = '0';
+  servicioCurrent = (servicioCurrent + 1) % servicioImgs.length;
+  servicioImgs[servicioCurrent].style.opacity = '1';
+}, 3500);
+
+const hamburger = document.getElementById('hamburger');
+const navDrawer = document.getElementById('navDrawer');
+const drawerOverlay = document.getElementById('drawerOverlay');
+
+function closeDrawer() {
+  hamburger.classList.remove('active');
+  navDrawer.classList.remove('active');
+  drawerOverlay.classList.remove('active');
+}
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navDrawer.classList.toggle('active');
+  drawerOverlay.classList.toggle('active');
+});
+
+drawerOverlay.addEventListener('click', closeDrawer);
+  </script>
+
+</body>
+</html>
